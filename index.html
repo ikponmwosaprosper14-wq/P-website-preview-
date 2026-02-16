@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearl Restaurant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#0f0f0f;
+color:#fff;
+}
+
+h1,h2,h3{
+font-family:'Playfair Display',serif;
+color:#d4af37;
+}
+
+section{
+padding:90px 10%;
+}
+
+nav{
+position:fixed;
+width:100%;
+background:rgba(0,0,0,0.85);
+backdrop-filter:blur(10px);
+padding:20px 10%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:1000;
+}
+
+nav ul{
+list-style:none;
+display:flex;
+gap:25px;
+}
+
+nav a{
+text-decoration:none;
+color:#fff;
+font-weight:500;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#d4af37;
+}
+
+.btn{
+background:#d4af37;
+color:#000;
+padding:12px 28px;
+border:none;
+cursor:pointer;
+font-weight:600;
+transition:0.3s;
+}
+
+.btn:hover{
+background:#fff;
+transform:scale(1.05);
+}
+
+/* HERO */
+.hero{
+height:100vh;
+background:url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0") center/cover no-repeat;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+}
+
+.hero::after{
+content:"";
+position:absolute;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.65);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:700px;
+animation:fadeIn 2s ease;
+}
+
+.hero h1{
+font-size:55px;
+margin-bottom:20px;
+}
+
+.hero p{
+margin-bottom:30px;
+}
+
+@keyframes fadeIn{
+from{opacity:0; transform:translateY(30px);}
+to{opacity:1; transform:translateY(0);}
+}
+
+/* FEATURES */
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.card{
+background:#1a1a1a;
+padding:30px;
+text-align:center;
+border:1px solid #d4af37;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+box-shadow:0 0 20px rgba(212,175,55,0.4);
+}
+
+/* MENU */
+.menu-items{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+margin-top:40px;
+}
+
+.food-card{
+background:#1a1a1a;
+padding:20px;
+border:1px solid #d4af37;
+text-align:center;
+}
+
+.food-card img{
+width:100%;
+height:200px;
+object-fit:cover;
+margin-bottom:15px;
+}
+
+.quantity{
+display:flex;
+justify-content:center;
+gap:10px;
+margin:10px 0;
+}
+
+.quantity button{
+padding:5px 10px;
+}
+
+/* ORDER BOX */
+.order-box{
+background:#1a1a1a;
+padding:30px;
+margin-top:40px;
+text-align:center;
+}
+
+/* FORMS */
+input,select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+}
+
+/* FOOTER */
+footer{
+background:#000;
+text-align:center;
+padding:30px;
+border-top:1px solid #d4af37;
+}
+
+/* WHATSAPP FLOAT */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:#fff;
+padding:15px 20px;
+border-radius:50px;
+text-decoration:none;
+font-weight:bold;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+.hero h1{
+font-size:35px;
+}
+nav ul{
+display:none;
+}
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h2>Pearl Restaurant</h2>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#about">About</a></li>
+<li><a href="#menu">Menu</a></li>
+<li><a href="#order">Order</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero" id="home">
+<div class="hero-content">
+<h1>Experience Dining Like Never Before</h1>
+<p>Award-winning cuisine. Oceanfront elegance. Unmatched atmosphere.</p>
+<button class="btn" onclick="document.getElementById('reservation').scrollIntoView()">Reserve a Table</button>
+</div>
+</section>
+
+<section id="about">
+<h2>Welcome to Pearl Restaurant</h2>
+<p style="margin-top:20px;">
+Experience dining in our state-of-the-art interiors while basking in breathtaking oceanfront views.
+</p>
+</section>
+
+<section>
+<h2>Why Choose Us</h2>
+<div class="features">
+<div class="card">🏆 Award-Winning Cuisine</div>
+<div class="card">🌊 Oceanfront View</div>
+<div class="card">✨ State-of-the-Art Interior</div>
+<div class="card">👨‍🍳 World-Class Chefs</div>
+</div>
+</section>
+
+<section id="menu">
+<h2>Featured Dishes</h2>
+<div class="menu-items">
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+<h3>Grilled Salmon</h3>
+<p>₦25,000</p>
+<div class="quantity">
+<button onclick="addToCart(25000)">Add</button>
+</div>
+</div>
+
+<div class="food-card">
+<img src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<h3>Luxury Burger</h3>
+<p>₦18,000</p>
+<div class="quantity">
+<button onclick="addToCart(18000)">Add</button>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="order">
+<h2>Order Summary</h2>
+<div class="order-box">
+<p>Total: ₦<span id="total">0</span></p>
+<button class="btn" onclick="payWithPaystack()">Pay Now</button>
+</div>
+</section>
+
+<section id="reservation">
+<h2>Reserve Your Experience</h2>
+<input type="text" placeholder="Full Name">
+<input type="tel" placeholder="Phone Number">
+<input type="date">
+<input type="time">
+<input type="number" placeholder="Number of Guests">
+<button class="btn">Book Table</button>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p>📞 0814 113 3333</p>
+<p>📧 pearlrestaurants.com.ng</p>
+<p>Open Daily: 9:00AM – 01:00AM</p>
+</section>
+
+<footer>
+<p>Where Luxury Meets the Ocean.</p>
+</footer>
+
+<a href="https://wa.me/2348141133333" class="whatsapp">Chat on WhatsApp</a>
+
+<script>
+let total = 0;
+
+function addToCart(price){
+total += price;
+document.getElementById("total").innerText = total.toLocaleString();
+}
+
+function payWithPaystack(){
+let handler = PaystackPop.setup({
+key: 'YOUR_PAYSTACK_PUBLIC_KEY',
+email: 'customer@email.com',
+amount: total * 100,
+currency: "NGN",
+callback: function(response){
+alert('Payment successful! Ref: ' + response.reference);
+},
+onClose: function(){
+alert('Transaction cancelled');
+}
+});
+handler.openIframe();
+}
+</script>
+
+</body>
+</html>
